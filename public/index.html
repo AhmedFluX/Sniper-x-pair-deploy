@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SNIPER-X — Pair & Deploy</title>
+<style>
+  :root{--bg:#0b0d12;--card:#161a22;--text:#eef2ff;--accent:#7c5cff;--muted:#8b93a7}
+  @media (prefers-color-scheme: light){:root{--bg:#f5f6fb;--card:#ffffff;--text:#13151c;--muted:#5b6170}}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;display:flex;justify-content:center;padding:32px 16px}
+  main{width:100%;max-width:440px} h1{font-size:1.4rem;margin-bottom:4px} p.sub{color:var(--muted);margin-top:0}
+  .card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+  input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #3a3f4d;background:transparent;color:var(--text);font-size:1rem}
+  button{width:100%;margin-top:14px;padding:11px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+  button:disabled{opacity:.5}
+  #code{font-size:1.8rem;letter-spacing:.1em;text-align:center;font-weight:700;color:var(--accent)}
+  code{display:block;word-break:break-all;background:#00000030;padding:10px;border-radius:8px;font-size:.7rem;margin-top:8px}
+  .hidden{display:none}
+  .err{color:#ff6b6b;font-size:.85rem;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>SNIPER-X</h1>
+  <p class="sub">Pair your WhatsApp, then deploy to Heroku.</p>
+
+  <div class="card">
+    <label>WhatsApp number (country code, no +)</label>
+    <input id="number" placeholder="923001234567" />
+    <button id="pairBtn">Get pairing code</button>
+    <div id="code" class="hidden"></div>
+    <div id="pairErr" class="err hidden"></div>
+  </div>
+
+  <div class="card hidden" id="deployCard">
+    <label>Heroku app name</label>
+    <input id="appName" placeholder="my-sniper-x" />
+    <button id="deployBtn">Deploy to Heroku</button>
+    <code id="deployResult" class="hidden"></code>
+  </div>
+</main>
+<script>
+let sessionId = null
+const $ = (id) => document.getElementById(id)
+
+$('pairBtn').onclick = () => {
+  $('pairBtn').disabled = true
+  $('pairErr').classList.add('hidden')
+  const q = new URLSearchParams({ number: $('number').value })
+  const es = new EventSource('/api/pair?' + q.toString())
+  es.addEventListener('code', (e) => {
+    const { code } = JSON.parse(e.data)
+    $('code').textContent = code
+    $('code').classList.remove('hidden')
+  })
+  es.addEventListener('done', (e) => {
+    sessionId = JSON.parse(e.data).sessionId
+    $('deployCard').classList.remove('hidden')
+    $('pairBtn').disabled = false
+    es.close()
+  })
+  es.addEventListener('error', (e) => {
+    const msg = e.data ? JSON.parse(e.data).message : 'Connection lost'
+    $('pairErr').textContent = msg
+    $('pairErr').classList.remove('hidden')
+    $('pairBtn').disabled = false
+    es.close()
+  })
+}
+
+$('deployBtn').onclick = async () => {
+  $('deployBtn').disabled = true
+  const r = await fetch('/api/deploy', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ appName: $('appName').value, sessionId })
+  })
+  $('deployResult').textContent = await r.text()
+  $('deployResult').classList.remove('hidden')
+  $('deployBtn').disabled = false
+}
+</script>
+</body>
+</html>
