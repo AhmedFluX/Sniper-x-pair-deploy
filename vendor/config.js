@@ -18,9 +18,9 @@ const normalizeMode = (raw) => {
 const MODE = normalizeMode(process.env.API_MODE)
 module.exports = {
   VERSION: require('./package.json').version,
-  SESSION_ID: (process.env.SESSION_ID || 'sniperx').trim(),
+  SESSION_ID: (process.env.SESSION_ID || '').trim(),
   DATABASE:
-    !/^postgres/.test(DATABASE_URL) // any local file path (default db, or one a job picks per run) uses sqlite
+    !/^postgres/.test(DATABASE_URL)
       ? new Sequelize({
         dialect: 'sqlite',
         storage: DATABASE_URL,
@@ -66,7 +66,7 @@ module.exports = {
   HEROKU_APP_NAME: process.env.HEROKU_APP_NAME,
   HEROKU_API_KEY: process.env.HEROKU_API_KEY,
   BRANCH: 'master',
-  STICKER_PACKNAME: process.env.STICKER_PACKNAME || 'SNIPER-X,Ahmed',
+  STICKER_PACKNAME: process.env.STICKER_PACKNAME || '❤️,LyFE',
   ALWAYS_ONLINE: process.env.ALWAYS_ONLINE,
   LOG_MSG: process.env.LOG_MSG || 'false',
   RMBG_KEY: process.env.RMBG_KEY || 'null',
@@ -115,7 +115,7 @@ module.exports = {
   RENDER_API_KEY: (process.env.RENDER_API_KEY || '').trim(),
   TIMEZONE: process.env.TIMEZONE,
   CMD_REACTION: process.env.CMD_REACTION || 'true',
-  AUTO_UPDATE: 'false',
+  AUTO_UPDATE: process.env.AUTO_UPDATE || 'true',
   WHITE_LIST: process.env.WHITE_LIST || '',
   BOT_LANG: process.env.BOT_LANG || 'en',
   YT_COOKIE: process.env.YT_COOKIE,
