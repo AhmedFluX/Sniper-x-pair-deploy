@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/pair.js": { "maxDuration": 60 },
+    "api/deploy.js": { "maxDuration": 30 }
+  }
+}
