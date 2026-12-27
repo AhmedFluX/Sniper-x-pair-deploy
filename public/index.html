@@ -1,394 +1,55 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#050505" />
-
 <title>SNIPER-X — Pairing</title>
-
 <style>
-:root {
-  --bg: #050505;
-  --card: #11110f;
-  --text: #f5f0df;
-  --accent: #d4af37;
-  --muted: #a69b7b;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 0%, #80601d35, transparent 50%),
-    radial-gradient(circle at 0% 100%, #b8862418, transparent 35%),
-    #050505;
-  color: var(--text);
-  font-family: system-ui, sans-serif;
-  display: flex;
-  justify-content: center;
-  padding: 32px 16px;
-  overflow-x: hidden;
-  animation: pageReveal 1s ease both;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    120deg,
-    transparent 35%,
-    #d4af3708 50%,
-    transparent 65%
-  );
-  background-size: 200% 200%;
-  animation: goldSweep 9s linear infinite;
-}
-
-main {
-  width: 100%;
-  max-width: 420px;
-  position: relative;
-  z-index: 1;
-  margin: auto;
-  animation: slideUp 0.9s ease both;
-}
-
-h1 {
-  font-size: 2rem;
-  margin-bottom: 5px;
-  letter-spacing: 5px;
-  font-weight: 900;
-  background: linear-gradient(
-    120deg,
-    #fff4bd,
-    #d4af37,
-    #fff0a0,
-    #9c741c
-  );
-  background-size: 200% auto;
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: goldText 5s linear infinite;
-}
-
-p.sub {
-  color: var(--muted);
-  margin-top: 0;
-  font-size: 0.9rem;
-  letter-spacing: 0.5px;
-}
-
-.card {
-  position: relative;
-  background: linear-gradient(
-    145deg,
-    rgba(30, 27, 19, 0.96),
-    rgba(12, 12, 12, 0.98)
-  );
-  border: 1px solid #b8943d66;
-  border-radius: 18px;
-  padding: 22px;
-  box-shadow:
-    0 15px 45px #000000aa,
-    0 0 25px #d4af3712,
-    inset 0 1px 0 #ffffff12;
-  animation: cardGlow 4s ease-in-out infinite;
-  transition: transform 0.35s ease, border-color 0.35s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: #d4af37;
-}
-
-label {
-  display: block;
-  font-size: 0.85rem;
-  color: #d4af37;
-  margin: 10px 0 7px;
-  letter-spacing: 0.4px;
-}
-
-input {
-  width: 100%;
-  padding: 13px 14px;
-  border-radius: 10px;
-  border: 1px solid #665326;
-  outline: none;
-  background: #090909;
-  color: #fff4cf;
-  font-size: 1rem;
-  transition: 0.3s ease;
-}
-
-input:focus {
-  border-color: #d4af37;
-  box-shadow: 0 0 0 3px #d4af3720,
-              0 0 18px #d4af3725;
-}
-
-input::placeholder {
-  color: #77705d;
-}
-
-button {
-  width: 100%;
-  margin-top: 16px;
-  padding: 13px;
-  border: 1px solid #f5d879;
-  border-radius: 10px;
-  background: linear-gradient(
-    110deg,
-    #8f6818,
-    #e5c35b,
-    #a77a20
-  );
-  background-size: 200% auto;
-  color: #100d05;
-  font-weight: 900;
-  font-size: 0.95rem;
-  letter-spacing: 1px;
-  cursor: pointer;
-  box-shadow: 0 5px 20px #d4af3733;
-  transition: all 0.3s ease;
-  animation: buttonShine 4s linear infinite;
-}
-
-button:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 28px #d4af3766;
-}
-
-button:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-#code {
-  font-size: 1.9rem;
-  letter-spacing: 0.18em;
-  text-align: center;
-  font-weight: 900;
-  color: #f2d16c;
-  margin-top: 20px;
-  padding: 15px;
-  border: 1px dashed #d4af3788;
-  border-radius: 10px;
-  background: #d4af370d;
-  text-shadow: 0 0 15px #d4af3777;
-  animation: codeReveal 0.6s ease both;
-}
-
-code {
-  display: block;
-  word-break: break-all;
-  background: #080808;
-  color: #e8c968;
-  border: 1px solid #b8943d55;
-  padding: 13px;
-  border-radius: 10px;
-  font-size: 0.75rem;
-  margin-top: 12px;
-  animation: slideUp 0.5s ease both;
-}
-
-.hint {
-  color: #a69b7b;
-  font-size: 0.8rem;
-  margin-top: 12px;
-  line-height: 1.6;
-}
-
-.hidden {
-  display: none;
-}
-
-.err {
-  color: #ff7777;
-  font-size: 0.85rem;
-  margin-top: 10px;
-  animation: shake 0.35s ease;
-}
-
-/* FOOTER */
-
-footer {
-  margin-top: 25px;
-  padding: 15px 10px;
-  text-align: center;
-  border-top: 1px solid #d4af3733;
-  color: #a69b7b;
-  font-size: 0.75rem;
-  letter-spacing: 1.5px;
-}
-
-footer span {
-  color: #e5c35b;
-  font-weight: 900;
-  text-shadow: 0 0 12px #d4af3744;
-}
-
-/* ANIMATIONS */
-
-@keyframes pageReveal {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes cardGlow {
-  0%, 100% {
-    box-shadow: 0 15px 45px #000000aa, 0 0 15px #d4af3710;
-  }
-  50% {
-    box-shadow: 0 15px 45px #000000aa, 0 0 30px #d4af3730;
-  }
-}
-
-@keyframes goldSweep {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
-}
-
-@keyframes goldText {
-  to { background-position: 200% center; }
-}
-
-@keyframes buttonShine {
-  to { background-position: 200% center; }
-}
-
-@keyframes codeReveal {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes shake {
-  25% { transform: translateX(-4px); }
-  50% { transform: translateX(4px); }
-  75% { transform: translateX(-2px); }
-}
-
-@media (max-width: 480px) {
-  body {
-    padding: 25px 15px;
-  }
-
-  .card {
-    padding: 19px;
-  }
-
-  h1 {
-    font-size: 1.7rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+  :root{--bg:#0b0d12;--card:#161a22;--text:#eef2ff;--accent:#7c5cff;--muted:#8b93a7}
+  @media (prefers-color-scheme: light){:root{--bg:#f5f6fb;--card:#ffffff;--text:#13151c;--muted:#5b6170}}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;display:flex;justify-content:center;padding:32px 16px}
+  main{width:100%;max-width:420px} h1{font-size:1.4rem;margin-bottom:4px} p.sub{color:var(--muted);margin-top:0}
+  .card{background:var(--card);border-radius:14px;padding:20px}
+  label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+  input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #3a3f4d;background:transparent;color:var(--text);font-size:1rem}
+  button{width:100%;margin-top:14px;padding:11px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+  button:disabled{opacity:.5}
+  #code{font-size:1.8rem;letter-spacing:.1em;text-align:center;font-weight:700;color:var(--accent);margin-top:10px}
+  code{display:block;word-break:break-all;background:#00000030;padding:10px;border-radius:8px;font-size:.7rem;margin-top:8px}
+  .hidden{display:none}
+  .err{color:#ff6b6b;font-size:.85rem;margin-top:8px}
+  p.hint{color:var(--muted);font-size:.8rem;margin-top:10px}
 </style>
 </head>
-
 <body>
-
 <main>
-
   <h1>SNIPER-X</h1>
   <p class="sub">Pair your WhatsApp and get a SESSION_ID.</p>
 
   <div class="card">
-
     <label>WhatsApp number (country code, no +)</label>
-
-    <input
-      id="number"
-      type="tel"
-      placeholder="923001234567"
-      autocomplete="tel"
-    />
-
-    <button id="pairBtn">GET PAIRING CODE</button>
-
+    <input id="number" placeholder="923001234567" />
+    <button id="pairBtn">Get pairing code</button>
     <div id="code" class="hidden"></div>
-
-    <p id="codeHint" class="hint hidden">
-      WhatsApp &gt; Linked devices &gt; Link a device &gt; Link with phone number
-    </p>
-
+    <p id="codeHint" class="hint hidden">WhatsApp &gt; Linked devices &gt; Link a device &gt; Link with phone number</p>
     <code id="sessionBox" class="hidden"></code>
-
-    <p id="doneHint" class="hint hidden">
-      Copy this into your bot's config.env (or Heroku Config Vars) as SESSION_ID.
-    </p>
-
+    <p id="doneHint" class="hint hidden">Copy this into your bot's config.env (or Heroku Config Vars) as SESSION_ID.</p>
     <div id="pairErr" class="err hidden"></div>
-
   </div>
-
-  <footer>
-    © <span>𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝐀ʜᴍᴇᴅ</span>
-    <br />
-    <div style="margin-top:7px">
-      SNIPER-X • PREMIUM PAIRING
-    </div>
-  </footer>
-
 </main>
-
 <script>
 const $ = (id) => document.getElementById(id)
-
 $('pairBtn').onclick = () => {
   $('pairBtn').disabled = true
   $('pairErr').classList.add('hidden')
-
-  const q = new URLSearchParams({
-    number: $('number').value
-  })
-
+  const q = new URLSearchParams({ number: $('number').value })
   const es = new EventSource('/api/pair?' + q.toString())
-
   es.addEventListener('code', (e) => {
     const { code } = JSON.parse(e.data)
-
     $('code').textContent = code
     $('code').classList.remove('hidden')
     $('codeHint').classList.remove('hidden')
   })
-
   es.addEventListener('done', (e) => {
     $('sessionBox').textContent = JSON.parse(e.data).sessionId
     $('sessionBox').classList.remove('hidden')
@@ -396,18 +57,13 @@ $('pairBtn').onclick = () => {
     $('pairBtn').disabled = false
     es.close()
   })
-
   es.addEventListener('error', (e) => {
-    $('pairErr').textContent = e.data
-      ? JSON.parse(e.data).message
-      : 'Connection lost'
-
+    $('pairErr').textContent = e.data ? JSON.parse(e.data).message : 'Connection lost'
     $('pairErr').classList.remove('hidden')
     $('pairBtn').disabled = false
     es.close()
   })
 }
 </script>
-
 </body>
 </html>
