@@ -2,11 +2,7 @@
   "name": "sniper-x-pairing",
   "private": true,
   "dependencies": {
-    "sequelize": "^6.21.4",
-    "sqlite3": "^5.0.11",
     "pino": "^9.0.0",
-    "axios": "^1.3.3",
-    "dotenv": "^16.4.5",
     "baileys": "git+https://lyfe00011-admin@bitbucket.org/lyfe00011/baileys.git"
   }
 }
